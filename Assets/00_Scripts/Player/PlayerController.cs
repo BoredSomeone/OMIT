@@ -11,7 +11,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private UpgradeDataSO _upgradeData;
 
     [SerializeField] private float _acceleration = 1;
-    [SerializeField] private float _breakDamping;
+    [SerializeField] private float _brakeDeceleration;
 
     [SerializeField] private Vector2 _lookingVector;
     [SerializeField, ReadOnly] private Vector2 targetVector;
@@ -31,7 +31,7 @@ public class PlayerController : MonoBehaviour
     private void Start()
     {
         _acceleration = _playerControlData.baseAcceleration;
-        _breakDamping = _playerControlData.baseBreakDamping;
+        _brakeDeceleration = _playerControlData.baseBrakeDeceleration;
 
         upAction = actionAsset.FindAction("Player/Up");
         downAction = actionAsset.FindAction("Player/Down");
@@ -77,40 +77,38 @@ public class PlayerController : MonoBehaviour
         Move();
     }
 
+    /// <summary>
+    /// PlayerDefaultStatDataSO의 가속/감속 값을 다시 불러온다.
+    /// </summary>
     [Button()]
     private void UpdateForSO()
     {
-        _breakDamping = _playerControlData.baseBreakDamping;
+        _acceleration = _playerControlData.baseAcceleration;
+        _brakeDeceleration = _playerControlData.baseBrakeDeceleration;
     }
 
+    /// <summary>
+    /// 마지막 입력값을 이동 목표 방향에 반영한다.
+    /// </summary>
     private void UpdateInput()
     {
         targetVector = lastInput;
-
-        if (targetVector == Vector2.zero)
-            myrb.linearDamping = _breakDamping;
-        else
-            myrb.linearDamping = 0;
     }
 
+    /// <summary>
+    /// 현재 속도를 입력 방향의 목표 속도로 서서히 변화시켜 미끄러지는 조작감을 만든다.
+    /// </summary>
     private void Move()
     {
-        if (targetVector != Vector2.zero)
+        Vector2 input = Vector2.ClampMagnitude(targetVector, 1f);
+        float rate = input == Vector2.zero ? _brakeDeceleration : _acceleration;
+
+        myrb.linearVelocity = Vector2.MoveTowards(myrb.linearVelocity, input * maxSpeed, rate * Time.fixedDeltaTime);
+
+        if (targetVector != Vector2.zero && _lookingVector != targetVector)
         {
-            var force = targetVector * _acceleration;
-
-            if (Mathf.Abs(myrb.linearVelocityX) >= maxSpeed && Mathf.Sign(force.x) == Mathf.Sign(myrb.linearVelocityX))
-                force.x = 0;
-
-            if (Mathf.Abs(myrb.linearVelocityY) >= maxSpeed && Mathf.Sign(force.y) == Mathf.Sign(myrb.linearVelocityY))
-                force.y = 0;
-
-            myrb.AddForce(force);
-            if (_lookingVector != targetVector)
-            {
-                _lookingVector = targetVector;
-                LookingChangeEvent.Invoke();
-            }
+            _lookingVector = targetVector;
+            LookingChangeEvent.Invoke();
         }
     }
 }

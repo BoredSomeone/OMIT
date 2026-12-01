@@ -1,5 +1,6 @@
 using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 [CreateAssetMenu(fileName = "PlayerDefaultStatDataSO", menuName = "Scriptable Objects/PlayerDefaultStatDataSO")]
 public class PlayerDefaultStatDataSO : ScriptableObject
@@ -7,7 +8,7 @@ public class PlayerDefaultStatDataSO : ScriptableObject
     [Title("Move")]
     [SerializeField] private float _baseMaxSpeed;
     [SerializeField] private float _baseAcceleration;
-    [SerializeField] private float _baseBreakDamping;
+    [SerializeField, FormerlySerializedAs("_baseBreakDamping")] private float _baseBrakeDeceleration;
 
     [Title("Weapon")]
     [SerializeField] private float _baseWeaponAttackDamage;
@@ -25,7 +26,7 @@ public class PlayerDefaultStatDataSO : ScriptableObject
 
     public float baseMaxSpeed => _baseMaxSpeed;
     public float baseAcceleration => _baseAcceleration;
-    public float baseBreakDamping => _baseBreakDamping;
+    public float baseBrakeDeceleration => _baseBrakeDeceleration;
     public float baseWeaponAttackDamage => _baseWeaponAttackDamage;
     public float baseWeaponAttackSpeed => _baseWeaponAttackSpeed;
     public float baseWeaponMoveSpeed => _baseWeaponMoveSpeed;

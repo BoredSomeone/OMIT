@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerControlDataSO
   _baseMaxSpeed: 5
   _baseAcceleration: 20
-  _baseBreakDamping: 5
+  _baseBrakeDeceleration: 12
   _baseWeaponAttackDamage: 55
   _baseWeaponAttackSpeed: 1
   _baseBulletSpeed: 0.3

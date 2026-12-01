@@ -247,7 +247,7 @@ MonoBehaviour:
   _playerControlData: {fileID: 11400000, guid: 8f786ac480bc31849abf1e83ccdca776, type: 2}
   _upgradeData: {fileID: 11400000, guid: baa6053d18221ad469c7ece5d43510d2, type: 2}
   _acceleration: 10
-  _breakDamping: 0
+  _brakeDeceleration: 0
   _lookingVector: {x: 0, y: 0}
   targetVector: {x: 0, y: 0}
   LookingChangeEvent:
@@ -330,7 +330,7 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
