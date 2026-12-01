@@ -18,15 +18,23 @@ public class EnemySpawner : MonoBehaviour
     private Dictionary<System.Type, GameObject> _poolPrefab = new();
     private Dictionary<System.Type, GameObject> _enemyPrefabsByType = new();
     private string _currentBossKey;
+    private int _lastNetId;
 
     [SerializeField] private LevelManagerSO levelManager;
     [SerializeField] private Vector2 mapSize;
     [SerializeField] private Vector2 aroundPlayer;
     [SerializeField] private Transform player;
+    [SerializeField] private GameObjectSyncManager syncManager;
 
     private List<SpawnRect> rects = new();
 
     private Vector3 farPosition = Vector3.one * 50000;
+
+    /// <summary>적 프리팹 로드가 끝나 스폰할 수 있는 상태인지</summary>
+    public bool IsReady => _enemyPrefabsByType.Count > 0;
+
+    /// <summary>Master(구경)면 스스로 스폰하지 않고 받은 상태대로만 만든다</summary>
+    private bool IsReplicaMode => syncManager != null && syncManager.IsReplicaMode;
 
     private async void Start()
     {
@@ -66,7 +74,7 @@ public class EnemySpawner : MonoBehaviour
             try
             {
                 await UniTask.Delay(Mathf.FloorToInt(levelManager.enemySpawnDelay * 1000), cancellationToken: token);
-                for (int i = 0; i < levelManager.numEnemySpawn; ++i)
+                for (int i = 0; !IsReplicaMode && i < levelManager.numEnemySpawn; ++i)
                 {
                     Spawn(levelManager.spawnInfo.SpawnTarget, SpawnablePoint());
                 }
@@ -126,9 +134,46 @@ public class EnemySpawner : MonoBehaviour
         GameObject obj = GetFromPool(type);
 
         if (obj.TryGetComponent<EnemyBase>(out var enemy))
+        {
+            enemy.SetNetId(++_lastNetId);
             enemy.InitEnemy(this, player, position, levelManager);
+            if (syncManager != null)
+                syncManager.Register(enemy);
+        }
 
         return obj;
+    }
+
+    /// <summary>
+    /// 종류 ID(클래스 이름)에 해당하는 적을 풀에서 꺼내 복제본으로 초기화합니다.
+    /// 현재 레벨의 등록 목록과 상관없이 로드된 전체 프리팹에서 찾으며, 찾지 못하면 null을 반환합니다.
+    /// </summary>
+    public EnemyBase SpawnReplica(string typeId, int netId, Vector2 position, float rotation, int hp, int maxHp)
+    {
+        foreach (var pair in _enemyPrefabsByType)
+        {
+            if (pair.Key.Name != typeId) continue;
+
+            // RegisterEnemy가 목록을 비울 수 있으므로 꺼내기 직전에 등록한다
+            RegisterPrefab(pair.Key, pair.Value);
+            GameObject obj = GetFromPool(pair.Key);
+            EnemyBase enemy = obj.GetComponent<EnemyBase>();
+            enemy.InitReplica(this, netId, position, rotation, hp, maxHp);
+            return enemy;
+        }
+
+        Debug.LogWarning($"{typeId}: 복제할 적 프리팹을 찾을 수 없습니다.");
+        return null;
+    }
+
+    /// <summary>
+    /// 활성화된 적을 풀에 반환합니다. 이미 비활성화된 적은 무시합니다.
+    /// </summary>
+    public void Release(EnemyBase enemy)
+    {
+        if (enemy == null || !enemy.gameObject.activeSelf) return;
+
+        ReleaseObject(enemy.GetType(), enemy.gameObject);
     }
 
     public void ReleaseObject(System.Type type, GameObject obj)
@@ -237,6 +282,10 @@ public class EnemySpawner : MonoBehaviour
     /// <summary>보스 키에 해당하는 프리팹을 로드해 스폰하고, 이전 보스 에셋은 해제합니다.</summary>
     public async void SpawnBoss(string bossKey)
     {
+        // 보스는 아직 동기화 대상이 아니며, Master에서는 스스로 스폰하지 않는다
+        if (IsReplicaMode)
+            return;
+
         if (string.IsNullOrEmpty(bossKey))
         {
             Debug.Log($"{levelManager.level}에 Boss Object가 없어요");

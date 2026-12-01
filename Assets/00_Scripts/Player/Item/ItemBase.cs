@@ -4,6 +4,8 @@ using Sirenix.OdinInspector;
 using UnityEngine;
 using StatType = UpgradeDataSO.StatType;
 using System;
+using AYellowpaper.SerializedCollections;
+
 
 
 #if UNITY_EDITOR
@@ -13,15 +15,15 @@ using Sirenix.Utilities.Editor;
 /// <summary>
 /// 모든 아이템의 기반 클래스. 프리팹에 붙여 수치와 동작을 정의하고, PlayerInventory 자식으로 생성된다.
 /// </summary>
-public abstract class ItemBase : SerializedMonoBehaviour
+public abstract class ItemBase : MonoBehaviour
 {
     [Title("Info")]
     [SerializeField, PropertyOrder(0)] private string id;
     [SerializeField, PropertyOrder(0)] private Sprite icon;
 
     [Title("Stat")]
-    [SerializeField, PropertyOrder(1)] private Dictionary<StatType, float> flatStat = new();
-    [SerializeField, PropertyOrder(1)] private Dictionary<StatType, float> percentStat = new();
+    [SerializeField, PropertyOrder(1)] private SerializedDictionary<StatType, float> flatStat = new();
+    [SerializeField, PropertyOrder(1)] private SerializedDictionary<StatType, float> percentStat = new();
 
     [Title("Localization")]
     [SerializeField, PropertyOrder(2)] private LocalizedDataSO localizedData;

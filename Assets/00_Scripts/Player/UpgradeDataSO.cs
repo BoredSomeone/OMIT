@@ -2,9 +2,10 @@ using System;
 using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using AYellowpaper.SerializedCollections;
 
 [CreateAssetMenu(fileName = "UpgradeDataSO", menuName = "Scriptable Objects/UpgradeDataSO")]
-public class UpgradeDataSO : SerializedScriptableObject
+public class UpgradeDataSO : ScriptableObject
 {
     public enum StatType
     {
@@ -23,9 +24,9 @@ public class UpgradeDataSO : SerializedScriptableObject
     [SerializeField] PlayerDefaultStatDataSO _playerDefaultStatData;
 
     [Title("Upgrade")]
-    [ReadOnly] private Dictionary<StatType, float> flat = new();
-    [ReadOnly] private Dictionary<StatType, float> percent = new();
-    [ReadOnly] private Dictionary<StatType, float> cached = new();
+    [ReadOnly] private SerializedDictionary<StatType, float> flat = new();
+    [ReadOnly] private SerializedDictionary<StatType, float> percent = new();
+    [ReadOnly] private SerializedDictionary<StatType, float> cached = new();
 
     [Title("Item")]
     [ReadOnly] private Dictionary<StatType, float> itemFlat = new();

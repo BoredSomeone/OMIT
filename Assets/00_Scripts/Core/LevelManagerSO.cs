@@ -1,11 +1,13 @@
 using Sirenix.OdinInspector;
-using Sirenix.Serialization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
 
+/// <summary>
+/// 맵의 난이도, 적 스폰 가중치 등을 관리합니다
+/// </summary>
 [CreateAssetMenu(fileName = "LevelManagerSO", menuName = "Scriptable Objects/LevelManager")]
 public class LevelManagerSO : ScriptableObject
 {

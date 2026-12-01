@@ -1,11 +1,11 @@
 [한국어](../README.md) | [English](README.en.md) | [日本語](README.ja.md)
 
 # OMIT
-Orchestrated, Mutji-go, and Intentional Tactics
+Orchestrated, Mecha-Kakkoii, and Intentional Tactics
 間接移動武器を活用したローグライクゲーム
 
 ## コアコンセプト
-- 間接移動武器：武器はプレイヤーの前方へ自動的に移動します。
+- 間接移動武器：武器は敵を自動追跡します。
 - 協力又は競争：マルチプレイで協力または競争が可能です。
 
 ## 開発状況
@@ -16,13 +16,27 @@ Orchestrated, Mutji-go, and Intentional Tactics
 - [x] 基本的な敵
 - [x] 敵の召喚
 - [x] ポーズ、時間コントロール等
+- [x] 強化と経験値
+- [x] インベントリ
+- [x] ネットワーク通信の基盤
 
 **やっています**
-- [ ] 強化と経験値
-- [ ] インベントリ
-- [ ] ネットワーク通信
+- [ ] ボス作成
+- [ ] 色々アセット作り
+- [ ] ゲームになるようにしたいと…
+
+## プロジェクトの依存関係
+* UniTask
+* Odin Inspector and Serializer
+* Serialized Dictionary
 
 ## 技術スタック
 - エンジン: Unity 6000.3.9f1
 - 言語: C#
-- 使用アセット: Odin Inspector, UniTask
+
+## ライセンス
+フォントおよび一部のアセットは、それぞれのライセンスに従います。
+
+## AI使用
+一部のコード作成およびレビューにAIを使用しました。
+一部のテスト用のアセットでAIを使用しました。

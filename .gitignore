@@ -102,12 +102,16 @@ InitTestScene*.unity*
 기타문서
 .vsconfig
 CLAUDE.md
+.vscode/settings.json
 
 # 유료 에셋 제외
 [Aa]ssets/[Pp]lugins/Sirenix
 [Aa]ssets/[Pp]lugins/Sirenix.meta
 [Aa]ssets/ConsolePro
 [Aa]ssets/ConsolePro.meta
+[Aa]ssets/[Pp]lugins/SerializedCollections
+[Aa]ssets/[Pp]lugins/SerializedCollections.meta
+
 CLAUDE_MEMO.md
 
 # 에디터 실행 시 생성되는 설정 파일 (SettingManagerSO)
