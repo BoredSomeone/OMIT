@@ -25,6 +25,7 @@ public class EnemyBase : MonoBehaviour, IHitable, IEnemyStats
     private CancellationTokenSource _spawnCts;
     private bool _isReplica;
     private bool _physicsDisabledForReplica;
+    private bool _isDead;
 
     /// <summary>스폰할 때마다 새로 발급되는 동기화용 번호. 비활성 상태면 0</summary>
     public int NetId { get; private set; }
@@ -69,6 +70,7 @@ public class EnemyBase : MonoBehaviour, IHitable, IEnemyStats
         this.player = player;
         this.levelManager = levelManager;
 
+        _isDead = false;
         _isReplica = false;
         SetPhysicsForReplica(false);
         RenewSpawnToken();
@@ -190,6 +192,8 @@ public class EnemyBase : MonoBehaviour, IHitable, IEnemyStats
 
     public void Hit(int damage)
     {
+        if(_isDead) return;
+
         if (_isReplica)
             return;
 
@@ -203,6 +207,8 @@ public class EnemyBase : MonoBehaviour, IHitable, IEnemyStats
 
     private void Dead()
     {
+        _isDead = true;
+
         if (_spawner != null)
             _spawner.ReleaseObject(GetType(), gameObject);
         else

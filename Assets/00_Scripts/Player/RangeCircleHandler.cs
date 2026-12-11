@@ -24,14 +24,14 @@ public class RangeCircleHandler : MonoBehaviour
             return;
         }
 
-        upgradeData.OnWeaponStatChanged += OnStatChanged;
+        upgradeData.OnStatChanged += OnStatChanged;
         OnStatChanged();
     }
 
     private void OnDestroy()
     {
         if (upgradeData != null)
-            upgradeData.OnWeaponStatChanged -= OnStatChanged;
+            upgradeData.OnStatChanged -= OnStatChanged;
     }
 
     /// <summary>UpgradeDataSO의 최종 시야 수치를 다시 읽어 범위를 갱신</summary>
@@ -45,8 +45,8 @@ public class RangeCircleHandler : MonoBehaviour
     [Button]
     private void ChangeRange(float angle, float radius)
     {
-        upgradeData.ToUpgradeValue(UpgradeDataSO.StatType.SightAngle, false, angle);
-        upgradeData.ToUpgradeValue(UpgradeDataSO.StatType.SightRadius, false, radius);
+        upgradeData.SetUpgrade(UpgradeDataSO.StatType.SightAngle, false, angle);
+        upgradeData.SetUpgrade(UpgradeDataSO.StatType.SightRadius, false, radius);
     }
 
     void UpdateRange()
@@ -55,7 +55,6 @@ public class RangeCircleHandler : MonoBehaviour
         _rangeMaterial.SetFloat(angleId, angle);
 
         circle.radius = radius;
-        transform.localEulerAngles = new Vector3(0, 0, -angle / 2);
         triangle.pathCount = 1;
         circleSpriteObject.localScale = Vector3.one * radius * 2;
         transform.localEulerAngles = new Vector3(0, 0, -angle / 2);

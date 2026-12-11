@@ -143,6 +143,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56fd604a64ea46146bfbed0645901441, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBullet
+  duration: 30
+  remainTime: 0
 --- !u!50 &6195542034424829896
 Rigidbody2D:
   serializedVersion: 5

@@ -21,7 +21,6 @@ public class WeaponHandler : MonoBehaviour
     private void Start()
     {
         var cancelToken = this.GetCancellationTokenOnDestroy();
-        FindTarget(cancelToken).Forget();
 
         _bulletPool = new ObjectPool<PlayerBullet>(
             createFunc: () => Instantiate(bulletPrefab).GetComponent<PlayerBullet>(),
@@ -35,6 +34,7 @@ public class WeaponHandler : MonoBehaviour
             defaultCapacity: 30,
             maxSize: 500
             );
+            FindTarget(cancelToken).Forget();
     }
 
     private async UniTaskVoid FindTarget(CancellationToken token)

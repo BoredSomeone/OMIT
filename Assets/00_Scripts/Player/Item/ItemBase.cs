@@ -5,9 +5,6 @@ using UnityEngine;
 using StatType = UpgradeDataSO.StatType;
 using System;
 using AYellowpaper.SerializedCollections;
-
-
-
 #if UNITY_EDITOR
 using Sirenix.Utilities.Editor;
 #endif

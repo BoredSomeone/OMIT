@@ -2,7 +2,7 @@ using Sirenix.OdinInspector;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class MapGridCreater : MonoBehaviour
+public class MapGridCreator : MonoBehaviour
 {
     [SerializeField] private Sprite[] Images;
     [SerializeField] private GameObject MapElementBase;

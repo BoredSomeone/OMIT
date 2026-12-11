@@ -31,7 +31,7 @@ public class RoomSettingManagerSO : ScriptableObject
     /// <summary>
     /// 이 클라이언트의 역할을 설정한다.
     /// </summary>
-    public void SetStatus(ClientRole status) => this.role = status;
+    public void SetRole(ClientRole role) => this.role = role;
 
 #if UNITY_EDITOR
     /// <summary>true면 에디터에서 Play할 때 role과 testAddress로 자동 연결한다</summary>

@@ -46,18 +46,18 @@ public class UpgradeDataSO : ScriptableObject
         { StatType.WeaponRotateAccel, d => d.baseWeaponRotateAccel },
     };
 
-    public event Action OnWeaponStatChanged;
+    public event Action OnStatChanged;
 
 
     private void OnEnable()
     {
-        OnWeaponStatChanged += CalculateStats;
+        OnStatChanged += CalculateStats;
         CalculateStats();
     }
 
     private void OnDisable()
     {
-        OnWeaponStatChanged -= CalculateStats;
+        OnStatChanged -= CalculateStats;
     }
 
     /// <summary>지정한 타입에 업그레이드 값을 더하고 능력치 재계산</summary>
@@ -66,15 +66,15 @@ public class UpgradeDataSO : ScriptableObject
     {
         var dict = isPercent ? percent : flat;
         dict[type] = dict.GetValueOrDefault(type) + value;
-        OnWeaponStatChanged?.Invoke();
+        OnStatChanged?.Invoke();
     }
 
     /// <summary>지정한 타입의 업그레이드 값을 지정한 값으로 덮어쓰고 재계산</summary>
-    public void ToUpgradeValue(StatType type, bool isPercent, float value)
+    public void SetUpgrade(StatType type, bool isPercent, float value)
     {
         var dict = isPercent ? percent : flat;
         dict[type] = value;
-        OnWeaponStatChanged?.Invoke();
+        OnStatChanged?.Invoke();
     }
 
     /// <summary>모든 flat/percent 업그레이드 값을 초기화하고 재계산</summary>
@@ -82,7 +82,7 @@ public class UpgradeDataSO : ScriptableObject
     {
         flat.Clear();
         percent.Clear();
-        OnWeaponStatChanged?.Invoke();
+        OnStatChanged?.Invoke();
     }
 
     /// <summary>보유 아이템 스탯 합계를 지정한 값으로 덮어쓰고 재계산</summary>
@@ -94,7 +94,7 @@ public class UpgradeDataSO : ScriptableObject
             itemFlat[type] = value;
         foreach (var (type, value) in percentSum)
             itemPercent[type] = value;
-        OnWeaponStatChanged?.Invoke();
+        OnStatChanged?.Invoke();
     }
 
     /// <summary>업그레이드가 반영된 최종 스탯 값을 반환</summary>

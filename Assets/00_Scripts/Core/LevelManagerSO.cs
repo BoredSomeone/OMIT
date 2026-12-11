@@ -8,7 +8,7 @@ using UnityEngine.Events;
 /// <summary>
 /// 맵의 난이도, 적 스폰 가중치 등을 관리합니다
 /// </summary>
-[CreateAssetMenu(fileName = "LevelManagerSO", menuName = "Scriptable Objects/LevelManager")]
+[CreateAssetMenu(fileName = "LevelManagerSO", menuName = "Scriptable Objects/LevelManagerSO")]
 public class LevelManagerSO : ScriptableObject
 {
     [Serializable] public struct EnemyWeightEntry
@@ -106,7 +106,7 @@ public class LevelManagerSO : ScriptableObject
 
     private void OnEnable()
     {
-        ReCalcStats(false);
+        RecalcStats(false);
         _spawnInfos = _spawnInfos.OrderBy(x => x.level).ToArray();
     }
 
@@ -129,7 +129,7 @@ public class LevelManagerSO : ScriptableObject
         ++_level;
         Debug.Log($"LEVEL UP! -> {level}");
 
-        ReCalcStats();
+        RecalcStats();
         expUpEvent?.Invoke();
         LevelUpEvent?.Invoke();
         return level;
@@ -138,7 +138,7 @@ public class LevelManagerSO : ScriptableObject
     public void LevelSet(int level)
     {
         _level = level;
-        ReCalcStats(false);
+        RecalcStats(false);
     }
 
     public void ExpSet(int exp)
@@ -148,7 +148,7 @@ public class LevelManagerSO : ScriptableObject
         expUpEvent.Invoke();
     }
 
-    public void ReCalcStats(bool triggerSpawnEvent = true)
+    public void RecalcStats(bool triggerSpawnEvent = true)
     {
         _requireEXP = Mathf.FloorToInt(_baseRequireEXP * Mathf.Pow(1.015f, level));
         _baseHP = Mathf.FloorToInt(100 * (1 + level * 0.05f) * (1 + (level / 5) * 0.3f));

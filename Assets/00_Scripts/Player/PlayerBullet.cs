@@ -1,4 +1,3 @@
-﻿using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Pool;
 public class PlayerBullet : MonoBehaviour
@@ -7,6 +6,8 @@ public class PlayerBullet : MonoBehaviour
     private float speed;
     private UpgradeDataSO upgradeDataSO;
     private bool isReleased;
+    [SerializeField] private float duration = 30;
+    [SerializeField] private float remainTime;
 
     private void Awake()
     {
@@ -23,6 +24,7 @@ public class PlayerBullet : MonoBehaviour
         Vector2 dir = target - (Vector2)transform.position;
         transform.rotation = Quaternion.FromToRotation(Vector3.up, dir);
         speed = bulletSpeed;
+        remainTime = duration;
     }
 
     void Release()
@@ -37,11 +39,17 @@ public class PlayerBullet : MonoBehaviour
     private void FixedUpdate()
     {
         transform.position += transform.up * speed;
+        remainTime -= Time.fixedDeltaTime;
+
+        if (remainTime <= 0)
+            Release();
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision is null)
+            return;
+        if (isReleased)
             return;
 
         if (collision.transform.CompareTag("Wall"))

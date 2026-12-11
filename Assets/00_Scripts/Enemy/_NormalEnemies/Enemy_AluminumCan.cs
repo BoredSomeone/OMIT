@@ -36,7 +36,7 @@ public class Enemy_AluminumCan : EnemyBase
                 Debug.LogError($"{this.name} Player is null");
             }
 
-                getCollider.attachedRigidbody.linearVelocity = Vector3.zero;
+            getCollider.attachedRigidbody.linearVelocity = Vector3.zero;
             await UniTask.Delay(300, cancellationToken: token);
 
             var dir = ((Vector2)(playerP - transform.position)).normalized;

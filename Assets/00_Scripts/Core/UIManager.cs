@@ -28,6 +28,7 @@ public class UIManager : MonoBehaviour
     {
         if (playerInventory != null)
             playerInventory.OnInventoryChanged -= UpdateItemUI;
+        levelManager.expUpEvent.RemoveListener(UpdateExpUI);
     }
 
     public void UpdateExpUI()
