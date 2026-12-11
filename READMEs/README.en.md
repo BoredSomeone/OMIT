@@ -36,7 +36,14 @@ A roguelike game featuring indirect-movement weapons
 - Language: C#
 
 ## License
-Fonts and some assets are subject to their respective licenses.
+- **Internal source code**: [PolyForm Noncommercial 1.0.0](../LICENSE)
+- **Internal assets** (images, etc.): [CC BY-NC 4.0](../LICENSE-ASSETS.md)
+- **External source code, assets, fonts and packages**: Each follows its original owner's license. ([details](../LICENSE-ASSETS.md))
+
+Internal means created by the author for OMIT; external means created by others.
+
+**Noncommercial use is freely allowed**, including mods, fan works and game analysis.
+**Commercial use is not allowed**, and you **must give credit** (OMIT by BoredSomeone, with a link to this repository).
 
 ## AI Usage
 AI was used for writing and reviewing some of the code.

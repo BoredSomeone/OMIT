@@ -1,3 +1,6 @@
+// Based on Ini (https://github.com/Enichan/Ini)
+// Copyright (c) 2017 Emma Maassen - MIT License (see Licenses/Ini-MIT.txt)
+
 using System;
 using System.Collections.Generic;
 using System.IO;

@@ -35,7 +35,14 @@ Orchestrated, Mutji-go, and Intentional Tactics
 - 언어: C#
 
 ## 라이선스
-글꼴과 일부 에셋은 각각의 라이선스를 따릅니다.
+- **내부 소스코드**: [PolyForm Noncommercial 1.0.0](LICENSE)
+- **내부 에셋** (이미지 등): [CC BY-NC 4.0](LICENSE-ASSETS.md)
+- **외부 소스코드·에셋·글꼴·패키지**: 각 원저작자의 라이선스를 따릅니다. ([상세](LICENSE-ASSETS.md))
+
+내부는 OMIT을 위해 직접 제작한 것을, 외부는 다른 사람이 제작한 것을 말합니다.
+
+모드 제작, 2차 창작, 게임 분석 등 **비상업적 목적의 사용은 자유롭게 허용**합니다.
+**상업적 이용은 금지**되며, 사용할 경우 **출처(OMIT by BoredSomeone, 저장소 링크)를 반드시 표기**해 주세요.
 
 ## AI 사용
 일부 코드 제작과 리뷰에 AI를 사용하였습니다.
