@@ -17,7 +17,7 @@ MonoBehaviour:
   _baseBrakeDeceleration: 12
   _baseWeaponAttackDamage: 55
   _baseWeaponAttackSpeed: 1
-  _baseBulletSpeed: 0.3
+  _baseBulletSpeed: 15
   _baseWeaponMoveSpeed: 5
   _baseWeaponMoveAccel: 0.7
   _baseWeaponRotateSpeed: 5

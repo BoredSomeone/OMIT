@@ -45,7 +45,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatItem
   id: TEST_ITM_2
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 97ebec7fc59134546acaaa1ed5b6f68a, type: 3}
+  isMultiHoldable: 0
   flatStat:
     _serializedList:
     - Key: 5

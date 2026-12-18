@@ -9,6 +9,12 @@ public class RoomSettingManagerSO : ScriptableObject
         Player,
         Master,
     }
+    public enum SelectWay
+    {
+        Master,
+        Random,
+        LLM
+    }
     private const string DefaultTestAddress = "127.0.0.1:47821";
 
 // 테스트 필드는 빌드에서 읽지 않지만, 직렬화 구조가 에디터와 같아야 하므로 #if로 감싸지 않는다
@@ -21,8 +27,9 @@ public class RoomSettingManagerSO : ScriptableObject
 
     [SerializeField] private bool singlePlay;
     [SerializeField] private ClientRole role;
+    [SerializeField] private SelectWay selectWay;
 
-    /// <summary>true면 네트워크 없이 혼자 플레이한다</summary>
+    //true면 네트워크 없이 혼자 플레이
     public bool SinglePlay => singlePlay;
 
     /// <summary>이 클라이언트의 역할. Master는 접속을 기다리고, Player는 Master에 접속한다</summary>

@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abd8343af304600479087b50181a6f15, type: 3}
+  m_Name: LevelUpSelectionSO
+  m_EditorClassIdentifier: Assembly-CSharp::LevelUpSelection
+  commonItemPool:
+  - {fileID: 8253280790897532785, guid: ddb4eec0ccabaed44bc3648bf83a1258, type: 3}
+  - {fileID: 943221674980017533, guid: f80a08e1958260a4f87d2d1a73cab679, type: 3}
+  - {fileID: 4717056495700361386, guid: 24c6a3454a8b0fb4580fa54e54cd15c3, type: 3}
+  - {fileID: 8253280790897532785, guid: a5512f58c8aeb6846aa63841480cc140, type: 3}
+  - {fileID: 943221674980017533, guid: 96a34a43601c2db4a9394fceec705f6a, type: 3}
+  - {fileID: 4717056495700361386, guid: 1f95b016cde52a54b8b123e5b8caa569, type: 3}
+  - {fileID: 8253280790897532785, guid: 957e7c2a2b6a5ef4da6f32845fce8900, type: 3}
+  - {fileID: 943221674980017533, guid: 0bcd624e93609f649be59207979154b9, type: 3}
+  rareItemPool: []
+  ExcludeItemPool: []
+  CommonRatio: 70
+  RareRatio: 30

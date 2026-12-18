@@ -16,6 +16,7 @@ public class GamePlayManager : MonoBehaviour
     [SerializeField] private UIStackManager uiStack;
     [SerializeField] private UIPanel pauseUI;
     [SerializeField] private UIPanel levelUpUI;
+    [SerializeField] private LevelUpCardPresenter levelUpCardPresenter;
 
     [SerializeField, ReadOnly] private int _pendingLevelUpCount = 0;
 
@@ -33,6 +34,7 @@ public class GamePlayManager : MonoBehaviour
         pauseAction.performed += OnPausePerformed;
 
         levelManager.LevelUpEvent.AddListener(OnLevelUp);
+        levelUpCardPresenter.ItemChosen += CloseLevelUpUI;
         uiStack.unhandledCancelEvent.AddListener(OnUnhandledCancel);
     }
 
@@ -43,6 +45,8 @@ public class GamePlayManager : MonoBehaviour
 
         if (levelManager)
             levelManager.LevelUpEvent.RemoveListener(OnLevelUp);
+        if (levelUpCardPresenter)
+            levelUpCardPresenter.ItemChosen -= CloseLevelUpUI;
         if (uiStack)
             uiStack.unhandledCancelEvent.RemoveListener(OnUnhandledCancel);
     }
@@ -99,6 +103,7 @@ public class GamePlayManager : MonoBehaviour
             return;
 
         uiStack.Push(levelUpUI);
+        levelUpCardPresenter.Present();
     }
 
     /// <summary>레벨업 선택 완료 시 호출. 대기 레벨업이 남아 있으면 UI를 유지하고, 없으면 닫음. 레벨업 UI가 맨 위가 아니면 무시</summary>
@@ -109,7 +114,10 @@ public class GamePlayManager : MonoBehaviour
 
         --_pendingLevelUpCount;
         if (_pendingLevelUpCount > 0)
+        {
+            levelUpCardPresenter.Present();
             return;
+        }
 
         _pendingLevelUpCount = 0;
         uiStack.Close(levelUpUI);

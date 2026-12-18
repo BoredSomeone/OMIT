@@ -17,6 +17,7 @@ public abstract class ItemBase : MonoBehaviour
     [Title("Info")]
     [SerializeField, PropertyOrder(0)] private string id;
     [SerializeField, PropertyOrder(0)] private Sprite icon;
+    [SerializeField, PropertyOrder(0)] private bool isMultiHoldable;
 
     [Title("Stat")]
     [SerializeField, PropertyOrder(1)] private SerializedDictionary<StatType, float> flatStat = new();
@@ -33,6 +34,7 @@ public abstract class ItemBase : MonoBehaviour
     public string NameKey => $"{id}_NAME";
     public string TextKey => $"{id}_TEXT";
     public Sprite Icon => icon;
+    public bool IsMultiHoldable => isMultiHoldable;
 
     public IReadOnlyDictionary<StatType, float> FlatStat => flatStat;
     public IReadOnlyDictionary<StatType, float> PercentStat => percentStat;

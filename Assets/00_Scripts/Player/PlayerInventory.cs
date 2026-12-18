@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using StatType = UpgradeDataSO.StatType;
@@ -79,5 +80,10 @@ public class PlayerInventory : MonoBehaviour
             item.CollectStats(_flatSum, _percentSum);
 
         _upgradeData.SetItemStats(_flatSum, _percentSum);
+    }
+
+    public List<ItemBase> IsSingleHoldable()
+    {
+        return _items.Where(i => i.IsMultiHoldable == false).ToList();
     }
 }
